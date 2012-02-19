@@ -12,25 +12,25 @@ class Thinker:
         self.func = func
         self.funcinit = funcinit
 
-    def instance(self, player):
-        return ThinkerInst(self, player)
+    def instance(self, being):
+        return ThinkerInst(self, being)
 
 
 class ThinkerInst:
-    "Represents a specific thinker of a specific player"
-    def __init__(self, parent, player):
+    "Represents a specific thinker of a specific being"
+    def __init__(self, parent, being):
         self.name = parent.name
         self.func = MethodType(parent.func, self)
         self.funcinit = MethodType(parent.funcinit, self)
-        self.player = player
+        self.being = being
 
     def init(self, battle):
         self.battle = battle
         self.funcinit()
 
     def __call__(self):
-        if len(self.player.actions):
+        if len(self.being.actions):
             return self.func()
         else:
             from lib.base.actions import null
-            return null.instance(self.player, [], self.battle)
+            return null.instance(self.being, [], self.battle)

@@ -1,9 +1,9 @@
 from core import shared
 
 ruletypes = {
-    "schedule": ("How a player choice is be scheduled (timeline)", ["player"]),
-    "get_actions": ("How to build a player's actionlist", ["player"]),
-    "wipe_hist": ("How to remove previous battle history", ["player"]),
+    "schedule": ("How a being choice is be scheduled (timeline)", ["being"]),
+    "get_actions": ("How to build a being's actionlist", ["being"]),
+    "wipe_hist": ("How to remove previous battle history", ["being"]),
     "init": ("What to do once, at first", []),
     "tick": ("What to do each tick", []),
     "being_init": ("What to do when a being is init'd", ["being"])

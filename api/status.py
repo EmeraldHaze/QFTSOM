@@ -4,16 +4,16 @@ class Status:
         self.func = func
         self.name = func.__name__
 
-    def instance(self, player, battle):
-        return StatusInst(self, player, battle)
+    def instance(self, being, battle):
+        return StatusInst(self, being, battle)
 
 
 class StatusInst:
     "Represents a status of a specific person"
-    def __init__(self, parent, player, battle):
+    def __init__(self, parent, being, battle):
         self.func = parent.func
         self.name = parent.name
-        self.player = player
+        self.being = being
 
     def __call__(self):
         self.func(self)

@@ -2,9 +2,9 @@ from api import Status
 
 @Status
 def poison(self):
-    player = self.player
-    print(player.name, "took", player.data['poison'], "damadge from poison")
-    player.stats["HP"] -= player.data['poison']
-    player.data['poison'] -= 1
-    if player.data['poison'] < 1:
-        player.status_list.remove(self)
+    being = self.being
+    print(being.name, "took", being.data['poison'], "damadge from poison")
+    being.stats["HP"] -= being.data['poison']
+    being.data['poison'] -= 1
+    if being.data['poison'] < 1:
+        being.status_list.remove(self)

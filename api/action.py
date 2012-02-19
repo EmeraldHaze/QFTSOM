@@ -29,7 +29,7 @@ class Action:
 
         ##Check that # of argumenst is within boundries
         invalid = Exception("%s tried to %s an invalid amount of targets" % (
-            self.actor.name, self.name))
+            actor.name, self.name))
 
         if self.mint >= 0 and self.maxt >= 0:
             #If both boundries are positive
@@ -47,7 +47,6 @@ class Action:
                 raise invalid
         else:
             raise Exception("Wierd maxt-mint")
-
         new = ActionInstance(self, actor, targets, battle)
         new.listners["init"](new)
         return new
@@ -59,7 +58,7 @@ class Action:
 class ActionInstance:
     "Represents a concrete action done by a being to another being(s)"
     def __init__(self, parent, actor, targets, battle):
-        copy(self, parent, "name", "listners", "metadata")
+        copy(self, parent, "name", "listners", "data")
         self.actor = actor
         self.targets = targets
         self.battle = battle

@@ -32,10 +32,10 @@ limbdie = api.Exit('limbdie',
 def lthinkmaker(actchoice, targetchoice):
     @api.Thinker
     def limbthinker(self):
-        target = next(target for target in self.battle.player_list if target != self.player)
+        target = next(target for target in self.battle.being_list if target != self.being)
         targetlimb = targetchoice(target.limbs)
-        act = actchoice(self.player.act_dict)
-        return act.instance(self.player, targetlimb, self.battle)
+        act = actchoice(self.being.act_dict)
+        return act.instance(self.being, targetlimb, self.battle)
     return limbthinker
 
 loony = lthinkmaker(lambda acts:choice(list(acts.values())), lambda limbs:choice(limbs))
@@ -45,32 +45,32 @@ pthinker = lthinkmaker(thinkers.pchoice, lambda choices:thinkers.pchoice(choices
 @api.Status
 def limbpoison(self):
     self.limb.status_list.append(self)
-    player = self.player
+    being = self.being
     self.limb.data["HP"] -= self.poison
-    print("{}'s {} took {} DMG from poison, it now has {}".format(player.name, self.limb.name, self.poison, self.limb.data["HP"]))
+    print("{}'s {} took {} DMG from poison, it now has {}".format(being.name, self.limb.name, self.poison, self.limb.data["HP"]))
     self.poison -= 1
     if not self.poison:
-        player.status_list.remove(self)
+        being.status_list.remove(self)
 
 def limbexec(self):
     targetlimb = self.targets[0]
-    target = targetlimb.player
+    target = targetlimb.being
     if randint(0, 100) > targetlimb.data["evade"]:
         #Hit
-        dmg = self.metadata['dmg'] - targetlimb.data["DEF"]
+        dmg = self.data['dmg'] - targetlimb.data["DEF"]
 
-        #if randint(0, 100) < self.actor.stats["crit"] + self.metadata["crit"]  - targetlimb.data["vuln"]:
+        #if randint(0, 100) < self.actor.stats["crit"] + self.data["crit"]  - targetlimb.data["vuln"]:
          #   #Crit
           #  dmg *= 2
            # print("Critical!")
         targetlimb.data["HP"] -= dmg
-        print("{}'s {} took {} DMG, it now has {}".format(target.name, targetlimb.name, self.metadata['dmg'], targetlimb.data["HP"]))
-        if 'poison' in self.metadata:
+        print("{}'s {} took {} DMG, it now has {}".format(target.name, targetlimb.name, self.data['dmg'], targetlimb.data["HP"]))
+        if 'poison' in self.data:
             poison = limbpoison.instance(target, self.battle)
             poison.limb = targetlimb
-            poison.poison = self.metadata['poison']
+            poison.poison = self.data['poison']
             target.status_list.append(poison)
-            print("{}'s {} has been poisoned for {}".format(target.name, targetlimb.name, self.metadata['poison']))
+            print("{}'s {} has been poisoned for {}".format(target.name, targetlimb.name, self.data['poison']))
     else:
         print("{}'s {} missed!".format(self.actor.name, self.name))
 

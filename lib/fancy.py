@@ -46,16 +46,16 @@ def completeinit(self):
 def boom(self):
     "The bomb executor"
     print("Boom!")
-    for player in self.targets:
-        dodge = player.stats['Dodge']
+    for being in self.targets:
+        dodge = being.stats['Dodge']
         dodge = int(randint(0, 1000) < dodge)
         if dodge:
             dmg = 0
-            print(player.name, "dodged the bomb!")
+            print(being.name, "dodged the bomb!")
         else:
             dmg = randint(0, 100) * self.actor.stats['INT']
-            player.stats["HP"] -= dmg
-            print(player.name, "lost ", dmg, "vital energy in the blast!")
+            being.stats["HP"] -= dmg
+            print(being.name, "lost ", dmg, "vital energy in the blast!")
 
     self.actor.rmbelong("Bomb")
 

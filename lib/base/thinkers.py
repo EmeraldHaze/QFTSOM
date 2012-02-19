@@ -3,22 +3,23 @@ from api import Thinker
 def think_maker(gettarget, getaction):
     @Thinker
     def thinker(self):
-        target = gettarget(self.player, self.battle)
-        action = getaction(self.player, self.battle)
-        return action.instance(self.player, target, self.battle)
+        target = gettarget(self.being, self.battle)
+        action = getaction(self.being, self.battle)
+        act = action.instance(self.being, target, self.battle)
+        return act
     return thinker
 
-def mosttarget(player, battle, cmp = int.__lt__):
+def mosttarget(being, battle, cmp = int.__lt__):
     target = [None, float("inf")]
-    for enemy in battle.player_list:
-        if enemy is not player:
+    for enemy in battle.being_list:
+        if enemy is not being:
             hp = enemy.stats["HP"]
             if cmp(hp, target[1]):
                 target = [enemy, hp]
     return target[0]
 
-least = lambda player, battle: mosttarget(player, battle, int.__gt__)
-firstact = lambda player, battle: player.actions[0]
+least = lambda being, battle: mosttarget(being, battle, int.__gt__)
+firstact = lambda being, battle: being.actions[0]
 
 def pchoice(choices, extra=None, query="Choice? "):
     """
@@ -60,6 +61,6 @@ def pchoice(choices, extra=None, query="Choice? "):
                 print("Bad choice! Bad!")
     return choices[choicename]
 
-ptarget = lambda player, battle: pchoice(battle.player_list, ("HP", "choice.stats['HP']"), "Target? ")
-paction = lambda player, battle: pchoice(player.actions, ("MP", "choice.metadata['MPC']"), "Actions? ")
+ptarget = lambda being, battle: pchoice(battle.being_list, ("HP", "choice.stats['HP']"), "Target? ")
+paction = lambda being, battle: pchoice(being.actions, ("MP", "choice.data['MPC']"), "Actions? ")
 pthinker = think_maker(ptarget, paction)

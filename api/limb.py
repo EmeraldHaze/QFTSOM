@@ -32,19 +32,19 @@ class Limb:
             from core.shared import limb_datarules as rules
         self.rules = rules
 
-    def instance(self, player, uplimb=None, prefix=''):
-        return LimbInst(self, player, uplimb, prefix)
+    def instance(self, being, uplimb=None, prefix=''):
+        return LimbInst(self, being, uplimb, prefix)
 
 
 class LimbInst:
     """
-    Represents a specific player's specific limb
+    Represents a specific being's specific limb
     """
-    def __init__(self, parent, player, uplimb, prefix):
+    def __init__(self, parent, being, uplimb, prefix):
         copy(self, parent, 'data', 'stats', 'actions', 'equip', 'rules')
         self.prefix = prefix
         self.name = prefix + parent.name
-        self.player = player
+        self.being = being
         self.belong = None
         self.status_list = []
         self.attached = []
@@ -60,20 +60,20 @@ class LimbInst:
         Kills this limb. Removes from limb lists, removes limb's actions,
         removes statuses, kills sub-limbs, removes from uplimb.
         """
-        print("{} has lost his {}!".format(self.player.name, self.name))
-        self.player.limbs.remove(self)
-        del self.player.limb_dict[self.name]
+        print("{} has lost his {}!".format(self.being.name, self.name))
+        self.being.limbs.remove(self)
+        del self.being.limb_dict[self.name]
 
         for act in self.actions:
-            self.player.actions.remove(act)
-            del self.player.act_dict[act.name]
+            self.being.actions.remove(act)
+            del self.being.act_dict[act.name]
 
         for limb in self.attached:
             limb.kill()
 
         for status in self.status_list:
-            if status in self.player.status_list:
-                self.player.status_list.remove(status)
+            if status in self.being.status_list:
+                self.being.status_list.remove(status)
         if self.uplimb:
             self.uplimb.attached.remove(self)
 
@@ -83,14 +83,14 @@ class LimbInst:
 
     def applystats(self):
         for stat, value in self.stats.items():
-            self.player.stats[stat] += value
+            self.being.stats[stat] += value
 
     def removestats(self):
         for stat, value in self.stats:
-            self.player.stats[stat] -= value
+            self.being.stats[stat] -= value
 
     def __str__(self):
-        return self.player.name + "'s " + self.name
+        return self.being.name + "'s " + self.name
 
 
 def sym(limb):

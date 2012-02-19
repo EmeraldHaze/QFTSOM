@@ -34,8 +34,8 @@ sys.stdout = Wrap(sys.stdout)
 print("This is QFTSOM 0.2. In lieu of a proper interface, use the numbers. "
       " Failure to do so can cause crashs.")
 
-shared.name = input()
-
+#shared.name = input()
+#Sets player name, which is the first input if run by Socket'd
 
 if __name__ == "__main__":
     print(game.nodemap.travel())
